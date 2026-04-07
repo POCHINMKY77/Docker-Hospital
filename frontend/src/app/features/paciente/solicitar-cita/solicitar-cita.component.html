@@ -1,0 +1,74 @@
+<div class="solicitar-container">
+    <div class="page-header">
+        <h1>Solicitar Cita</h1>
+        <p>Agende una nueva cita médica</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Datos de la Cita</h3>
+        </div>
+        <div class="card-body">
+            <!-- DOCTOR -->
+            <div class="form-group">
+                <label>Doctor *</label>
+                <select class="form-control" [(ngModel)]="doctorSeleccionadoId" name="doctorId"
+                    (change)="cargarHorarios()">
+                    <option [value]="0">Seleccione un doctor</option>
+                    <option *ngFor="let doctor of doctores" [value]="doctor.idDoctor">
+                        Dr(a). {{ doctor.nombreDoctor }} {{ doctor.apellidoDoctor }} - {{ doctor.especialidadDoctor }}
+                    </option>
+                </select>
+            </div>
+
+            <!-- FECHA -->
+            <div class="form-group">
+                <label>Fecha *</label>
+                <input type="date" class="form-control" [(ngModel)]="fechaSeleccionada" name="fecha"
+                    (change)="cargarHorarios()">
+            </div>
+
+            <!-- HORARIOS -->
+            <div class="form-group" *ngIf="horariosDisponibles && horariosDisponibles.length > 0">
+                <label>Horario *</label>
+                <div class="horarios-grid">
+                    <button *ngFor="let horario of horariosDisponibles" type="button" class="horario-btn"
+                        [class.active]="horarioSeleccionado === horario" (click)="seleccionarHorario(horario)">
+                        {{ horario }}
+                    </button>
+                </div>
+            </div>
+
+            <!-- NO HORARIOS -->
+            <div class="form-group"
+                *ngIf="fechaSeleccionada && (!horariosDisponibles || horariosDisponibles.length === 0)">
+                <div class="alert alert-warning">
+                    No hay horarios disponibles para esta fecha. Seleccione otra fecha.
+                </div>
+            </div>
+
+            <!-- MOTIVO -->
+            <div class="form-group">
+                <label>Motivo de Consulta *</label>
+                <textarea class="form-control" rows="3" [(ngModel)]="solicitud.motivoConsulta" name="motivo"
+                    placeholder="Describa el motivo de su consulta"></textarea>
+            </div>
+
+            <!-- MENSAJE ADICIONAL -->
+            <div class="form-group">
+                <label>Mensaje para el Doctor</label>
+                <textarea class="form-control" rows="2" [(ngModel)]="solicitud.mensajePaciente" name="mensaje"
+                    placeholder="Información adicional para el doctor (opcional)"></textarea>
+            </div>
+
+            <!-- ERRORES -->
+            <div *ngIf="mensajeError" class="alert alert-danger">{{ mensajeError }}</div>
+            <div *ngIf="mensajeExito" class="alert alert-success">{{ mensajeExito }}</div>
+
+            <!-- BOTON -->
+            <button type="button" class="btn btn-primary" (click)="guardar()" [disabled]="loading">
+                {{ loading ? 'Enviando...' : 'Solicitar Cita' }}
+            </button>
+        </div>
+    </div>
+</div>

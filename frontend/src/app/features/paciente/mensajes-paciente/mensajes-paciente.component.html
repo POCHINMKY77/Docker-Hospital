@@ -1,0 +1,81 @@
+<div class="mensajes-container">
+    <div class="page-header">
+        <h1>Mensajes</h1>
+        <p>Comunicación con el hospital</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-5">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Nuevo Mensaje</h3>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="form-group">
+                            <label>Destinatario (ID del Doctor)</label>
+                            <input type="number" class="form-control" [(ngModel)]="nuevoMensaje.destinatarioId"
+                                name="destinatarioId" placeholder="Ingrese ID del doctor">
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo de Mensaje</label>
+                            <select class="form-control" [(ngModel)]="nuevoMensaje.tipo" name="tipo">
+                                <option *ngFor="let tipo of tiposMensaje" [value]="tipo">{{ tipo }}</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Asunto</label>
+                            <input type="text" class="form-control" [(ngModel)]="nuevoMensaje.asunto" name="asunto">
+                        </div>
+                        <div class="form-group">
+                            <label>Contenido</label>
+                            <textarea class="form-control" rows="4" [(ngModel)]="nuevoMensaje.contenido"
+                                name="contenido"></textarea>
+                        </div>
+
+                        <div *ngIf="mensajeError" class="alert alert-danger">{{ mensajeError }}</div>
+                        <div *ngIf="mensajeExito" class="alert alert-success">{{ mensajeExito }}</div>
+
+                        <button type="button" class="btn btn-primary" (click)="enviarMensaje()" [disabled]="loading">
+                            {{ loading ? 'Enviando...' : 'Enviar Mensaje' }}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Bandeja de Entrada</h3>
+                </div>
+                <div class="card-body">
+                    <div *ngIf="loading" class="text-center">
+                        <div class="spinner"></div>
+                    </div>
+                    <div *ngIf="!loading && mensajes.length === 0" class="alert alert-info">No hay mensajes en su
+                        bandeja.</div>
+
+                    <div class="mensajes-list" *ngIf="mensajes.length > 0">
+                        <div *ngFor="let mensaje of mensajes" class="mensaje-item" [class.no-leido]="!mensaje.leido"
+                            (click)="marcarComoLeido(mensaje.idMensaje)">
+                            <div class="mensaje-icon">{{ getTipoIcono(mensaje.tipo) }}</div>
+                            <div class="mensaje-content">
+                                <div class="mensaje-header">
+                                    <span class="mensaje-asunto">{{ mensaje.asunto }}</span>
+                                    <span class="mensaje-fecha">{{ formatearFecha(mensaje.fechaEnvio) }}</span>
+                                </div>
+                                <div class="mensaje-remitente">De: {{ mensaje.remitente?.username || 'Sistema' }}</div>
+                                <div class="mensaje-body">{{ mensaje.contenido }}</div>
+                                <div class="mensaje-tipo">
+                                    <span class="badge badge-info">{{ mensaje.tipo }}</span>
+                                    <span *ngIf="!mensaje.leido" class="badge badge-secondary">No leído</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

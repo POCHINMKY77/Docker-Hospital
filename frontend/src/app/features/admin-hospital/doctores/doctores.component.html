@@ -1,0 +1,162 @@
+<div class="doctores-container">
+    <div class="page-header">
+        <h1>Gestión de Doctores</h1>
+        <p>Administrar doctores del hospital</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-5">
+            <div class="card">
+                <div class="card-header">
+                    <h3>{{ editando ? 'Editar Doctor' : 'Nuevo Doctor' }}</h3>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Nombre *</label>
+                                <input type="text" class="form-control" [(ngModel)]="doctorSeleccionado.nombreDoctor"
+                                    name="nombre">
+                            </div>
+                            <div class="form-group half">
+                                <label>Apellido *</label>
+                                <input type="text" class="form-control" [(ngModel)]="doctorSeleccionado.apellidoDoctor"
+                                    name="apellido">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Cédula *</label>
+                                <input type="text" class="form-control" [(ngModel)]="doctorSeleccionado.cedulaDoctor"
+                                    name="cedula">
+                            </div>
+                            <div class="form-group half">
+                                <label>Especialidad *</label>
+                                <input type="text" class="form-control"
+                                    [(ngModel)]="doctorSeleccionado.especialidadDoctor" name="especialidad">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Teléfono</label>
+                                <input type="text" class="form-control" [(ngModel)]="doctorSeleccionado.telefonoDoctor"
+                                    name="telefono">
+                            </div>
+                            <div class="form-group half">
+                                <label>Email *</label>
+                                <input type="email" class="form-control" [(ngModel)]="doctorSeleccionado.emailDoctor"
+                                    name="email">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Hora Inicio</label>
+                                <input type="time" class="form-control" [(ngModel)]="doctorSeleccionado.horaInicio"
+                                    name="horaInicio">
+                            </div>
+                            <div class="form-group half">
+                                <label>Hora Fin</label>
+                                <input type="time" class="form-control" [(ngModel)]="doctorSeleccionado.horaFin"
+                                    name="horaFin">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Duración Cita (min)</label>
+                                <input type="number" class="form-control"
+                                    [(ngModel)]="doctorSeleccionado.duracionCitaMinutos" name="duracion">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Días Laborales</label>
+                            <div class="dias-container">
+                                <button *ngFor="let dia of diasSemana" type="button" class="dia-btn"
+                                    [class.active]="estaSeleccionado(dia)" (click)="toggleDia(dia)">
+                                    {{ dia | slice:0:3 }}
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Hospital</label>
+                                <select class="form-control" [(ngModel)]="doctorSeleccionado.hospital"
+                                    name="hospitalId">
+                                    <option *ngFor="let h of hospitales" [ngValue]="h">{{ h.nombreHospital }}</option>
+                                </select>
+                            </div>
+                            <div class="form-group half">
+                                <label>Departamento</label>
+                                <select class="form-control" [(ngModel)]="doctorSeleccionado.departamento"
+                                    name="departamentoId">
+                                    <option *ngFor="let d of departamentos" [ngValue]="d">{{ d.nombreDepartamento }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div *ngIf="mensajeError" class="alert alert-danger">{{ mensajeError }}</div>
+                        <div *ngIf="mensajeExito" class="alert alert-success">{{ mensajeExito }}</div>
+
+                        <div class="button-group">
+                            <button type="button" class="btn btn-primary" (click)="guardar()" [disabled]="loading">
+                                {{ loading ? 'Guardando...' : (editando ? 'Actualizar' : 'Guardar') }}
+                            </button>
+                            <button type="button" class="btn btn-secondary" (click)="limpiar()"
+                                *ngIf="editando">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Lista de Doctores</h3>
+                </div>
+                <div class="card-body">
+                    <div *ngIf="loading" class="text-center">
+                        <div class="spinner"></div>
+                    </div>
+                    <div *ngIf="!loading && doctores.length === 0" class="alert alert-info">No hay doctores registrados.
+                    </div>
+
+                    <div class="table-responsive" *ngIf="doctores.length > 0">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Especialidad</th>
+                                    <th>Email</th>
+                                    <th>Teléfono</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let d of doctores">
+                                    <td>{{ d.idDoctor }}</td>
+                                    <td>{{ d.nombreDoctor }} {{ d.apellidoDoctor }}</td>
+                                    <td>{{ d.especialidadDoctor }}</td>
+                                    <td>{{ d.emailDoctor }}</td>
+                                    <td>{{ d.telefonoDoctor }}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning" (click)="editar(d)">Editar</button>
+                                        <button class="btn btn-sm btn-danger"
+                                            (click)="eliminar(d.idDoctor)">Eliminar</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

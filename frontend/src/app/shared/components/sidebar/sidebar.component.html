@@ -1,0 +1,115 @@
+<div class="sidebar" [class.collapsed]="isCollapsed">
+    <div class="sidebar-header">
+        <h3 *ngIf="!isCollapsed">🏥 Hospital System</h3>
+        <button class="toggle-btn" (click)="toggleSidebar()">
+            <span *ngIf="!isCollapsed">←</span>
+            <span *ngIf="isCollapsed">→</span>
+        </button>
+    </div>
+
+    <div class="user-info" *ngIf="!isCollapsed">
+        <div class="user-name">{{ username }}</div>
+        <div class="user-role">{{ userRole }}</div>
+    </div>
+
+    <nav class="nav-menu">
+        <!-- Admin Red Médica -->
+        <ng-container *ngIf="isAdminRed">
+            <a routerLink="/admin-red/dashboard" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Dashboard</span>
+            </a>
+            <a routerLink="/admin-red/hospitales" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">🏨</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Hospitales</span>
+            </a>
+            <a routerLink="/admin-red/registros" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Registros</span>
+            </a>
+            <a routerLink="/usuarios" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Usuarios</span>
+            </a>
+        </ng-container>
+
+        <!-- Admin Hospital -->
+        <ng-container *ngIf="isAdminHospital">
+            <a routerLink="/admin-hospital/dashboard" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Dashboard</span>
+            </a>
+            <a routerLink="/admin-hospital/departamentos" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">🏥</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Departamentos</span>
+            </a>
+            <a routerLink="/admin-hospital/doctores" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">👨‍⚕️</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Doctores</span>
+            </a>
+            <a routerLink="/admin-hospital/pacientes" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Pacientes</span>
+            </a>
+            <a routerLink="/admin-hospital/registros" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Registros</span>
+            </a>
+            <a routerLink="/usuarios" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Usuarios</span>
+            </a>
+        </ng-container>
+
+        <!-- Doctor -->
+        <ng-container *ngIf="isDoctor">
+            <a routerLink="/doctor/dashboard" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Dashboard</span>
+            </a>
+            <a routerLink="/doctor/citas" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">📅</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Mis Citas</span>
+            </a>
+            <a routerLink="/doctor/pacientes" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Mis Pacientes</span>
+            </a>
+            <a routerLink="/doctor/mensajes" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">💬</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Mensajes</span>
+            </a>
+            <a routerLink="/doctor/historial" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">📜</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Historial</span>
+            </a>
+        </ng-container>
+
+        <!-- Paciente -->
+        <ng-container *ngIf="isPaciente">
+            <a routerLink="/paciente/dashboard" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Dashboard</span>
+            </a>
+            <a routerLink="/paciente/solicitar-cita" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">➕</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Solicitar Cita</span>
+            </a>
+            <a routerLink="/paciente/mis-citas" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Mis Citas</span>
+            </a>
+            <a routerLink="/paciente/perfil" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text" *ngIf="!isCollapsed">Mi Perfil</span>
+            </a>
+        </ng-container>
+    </nav>
+
+    <div class="sidebar-footer">
+        <button class="logout-btn" (click)="logout()">
+            <span class="nav-icon">🚪</span>
+            <span class="nav-text" *ngIf="!isCollapsed">Cerrar Sesión</span>
+        </button>
+    </div>
+</div>

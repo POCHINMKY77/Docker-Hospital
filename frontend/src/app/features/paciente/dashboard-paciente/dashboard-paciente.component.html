@@ -1,0 +1,28 @@
+<div class="dashboard">
+    <div class="page-header">
+        <h1>Dashboard - Paciente</h1>
+        <p>Bienvenido, {{ pacienteNombre }}</p>
+    </div>
+
+    <div *ngIf="loading" class="text-center">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="stats-grid" *ngIf="!loading">
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-info">
+                <h3>{{ proximasCitas }}</h3>
+                <p>Citas Activas</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <div class="stat-info">
+                <h3>{{ totalCitas }}</h3>
+                <p>Total Citas</p>
+            </div>
+        </div>
+    </div>
+</div>

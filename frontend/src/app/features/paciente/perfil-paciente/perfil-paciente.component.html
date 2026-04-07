@@ -1,0 +1,84 @@
+<div class="perfil-container">
+    <div class="page-header">
+        <h1>Mi Perfil</h1>
+        <p>Información personal del paciente</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Datos Personales</h3>
+            <button *ngIf="!editando" class="btn-edit" (click)="editando = true">Editar</button>
+        </div>
+        <div class="card-body">
+            <div *ngIf="loading" class="text-center">
+                <div class="spinner"></div>
+            </div>
+
+            <form *ngIf="!loading">
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Nombre *</label>
+                        <input type="text" class="form-control" [(ngModel)]="paciente.nombrePaciente" name="nombre"
+                            [disabled]="!editando">
+                    </div>
+                    <div class="form-group half">
+                        <label>Apellido *</label>
+                        <input type="text" class="form-control" [(ngModel)]="paciente.apellidoPaciente" name="apellido"
+                            [disabled]="!editando">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Cédula</label>
+                        <input type="text" class="form-control" [(ngModel)]="paciente.cedulaPaciente" name="cedula"
+                            [disabled]="!editando">
+                    </div>
+                    <div class="form-group half">
+                        <label>Fecha Nacimiento</label>
+                        <input type="date" class="form-control" [(ngModel)]="paciente.fechaNacimiento" name="fecha"
+                            [disabled]="!editando">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Teléfono</label>
+                        <input type="tel" class="form-control" [(ngModel)]="paciente.telefonoPaciente" name="telefono"
+                            [disabled]="!editando">
+                    </div>
+                    <div class="form-group half">
+                        <label>Email</label>
+                        <input type="email" class="form-control" [value]="usuarioActual?.email" disabled>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Dirección</label>
+                        <input type="text" class="form-control" [(ngModel)]="paciente.direccionPaciente"
+                            name="direccion" [disabled]="!editando">
+                    </div>
+                    <div class="form-group half">
+                        <label>Tipo de Sangre</label>
+                        <select class="form-control" [(ngModel)]="paciente.tipoSangre" name="tipoSangre"
+                            [disabled]="!editando">
+                            <option value="">Seleccione</option>
+                            <option *ngFor="let tipo of tiposSangre" [value]="tipo">{{ tipo }}</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div *ngIf="mensajeError" class="alert alert-danger">{{ mensajeError }}</div>
+                <div *ngIf="mensajeExito" class="alert alert-success">{{ mensajeExito }}</div>
+
+                <div class="button-group" *ngIf="editando">
+                    <button type="button" class="btn btn-primary" (click)="guardar()" [disabled]="loading">
+                        {{ loading ? 'Guardando...' : 'Guardar Cambios' }}
+                    </button>
+                    <button type="button" class="btn btn-secondary" (click)="cancelar()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

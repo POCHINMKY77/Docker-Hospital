@@ -1,0 +1,60 @@
+<div class="registros-container">
+    <div class="page-header">
+        <h1>Registros del Hospital</h1>
+        <p>Historial completo de citas</p>
+    </div>
+
+    <div *ngIf="loading" class="text-center">
+        <div class="spinner"></div>
+    </div>
+
+    <div *ngIf="mensajeError" class="alert alert-danger">{{ mensajeError }}</div>
+
+    <div class="card" *ngIf="!loading">
+        <div class="card-header">
+            <h3>Historial de Citas</h3>
+        </div>
+        <div class="card-body">
+            <div *ngIf="citas.length === 0" class="alert alert-info">No hay registros disponibles.</div>
+
+            <div class="table-responsive" *ngIf="citas.length > 0">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Doctor</th>
+                            <th>Paciente</th>
+                            <th>Fecha y Hora</th>
+                            <th>Motivo</th>
+                            <th>Estado</th>
+                            <th>Solicitada</th>
+                            <th>Completada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let cita of citas">
+                            <td>{{ cita.idCita }}</td>
+                            <td>{{ cita.doctor?.nombreDoctor }} {{ cita.doctor?.apellidoDoctor }}</td>
+                            <td>{{ cita.paciente?.nombrePaciente }} {{ cita.paciente?.apellidoPaciente }}</td>
+                            <td>{{ formatearFecha(cita.fechaHoraCita) }}</td>
+                            <td>{{ cita.motivoConsulta }}</td>
+                            <td>
+                                <span class="badge" [ngClass]="{
+                  'badge-warning': cita.estadoCita === 'SOLICITADA',
+                  'badge-info': cita.estadoCita === 'CONFIRMADA',
+                  'badge-primary': cita.estadoCita === 'PROGRAMADA',
+                  'badge-success': cita.estadoCita === 'EN_CURSO' || cita.estadoCita === 'COMPLETADA',
+                  'badge-danger': cita.estadoCita === 'CANCELADA'
+                }">
+                                    {{ getEstadoTexto(cita.estadoCita) }}
+                                </span>
+                            </td>
+                            <td>{{ formatearFecha(cita.fechaSolicitud) }}</td>
+                            <td>{{ cita.fechaCompletada ? formatearFecha(cita.fechaCompletada) : '-' }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

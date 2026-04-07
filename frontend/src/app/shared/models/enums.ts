@@ -1,0 +1,35 @@
+// Enums para el sistema hospitalario
+
+export enum RolUsuario {
+    ADMIN_RED_MEDICA = 'ADMIN_RED_MEDICA',
+    ADMIN_HOSPITAL = 'ADMIN_HOSPITAL',
+    DOCTOR = 'DOCTOR',
+    PACIENTE = 'PACIENTE'
+}
+
+export enum EstadoCita {
+    SOLICITADA = 'SOLICITADA',
+    CONFIRMADA = 'CONFIRMADA',
+    PROGRAMADA = 'PROGRAMADA',
+    EN_CURSO = 'EN_CURSO',
+    COMPLETADA = 'COMPLETADA',
+    CANCELADA = 'CANCELADA'
+}
+
+export enum DiaSemana {
+    LUNES = 'LUNES',
+    MARTES = 'MARTES',
+    MIERCOLES = 'MIERCOLES',
+    JUEVES = 'JUEVES',
+    VIERNES = 'VIERNES',
+    SABADO = 'SABADO',
+    DOMINGO = 'DOMINGO'
+}
+
+export enum TipoMensaje {
+    SOLICITUD_CITA = 'SOLICITUD_CITA',
+    CONFIRMACION_CITA = 'CONFIRMACION_CITA',
+    RECORDATORIO = 'RECORDATORIO',
+    CANCELACION = 'CANCELACION',
+    GENERAL = 'GENERAL'
+}

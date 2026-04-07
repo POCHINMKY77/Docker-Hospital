@@ -1,0 +1,103 @@
+<div class="hospitales-container">
+    <div class="page-header">
+        <h1>Gestión de Hospitales</h1>
+        <p>Administrar hospitales de la red médica</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3>{{ editando ? 'Editar Hospital' : 'Nuevo Hospital' }}</h3>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="form-group">
+                            <label>Nombre *</label>
+                            <input type="text" class="form-control" [(ngModel)]="hospitalSeleccionado.nombreHospital"
+                                name="nombre">
+                        </div>
+                        <div class="form-group">
+                            <label>Dirección *</label>
+                            <input type="text" class="form-control" [(ngModel)]="hospitalSeleccionado.direccionHospital"
+                                name="direccion">
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono *</label>
+                            <input type="text" class="form-control" [(ngModel)]="hospitalSeleccionado.telefonoHospital"
+                                name="telefono">
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" class="form-control" [(ngModel)]="hospitalSeleccionado.emailHospital"
+                                name="email">
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo</label>
+                            <select class="form-control" [(ngModel)]="hospitalSeleccionado.tipoHospital" name="tipo">
+                                <option *ngFor="let tipo of tiposHospital" [value]="tipo">{{ tipo }}</option>
+                            </select>
+                        </div>
+
+                        <div *ngIf="mensajeError" class="alert alert-danger">{{ mensajeError }}</div>
+                        <div *ngIf="mensajeExito" class="alert alert-success">{{ mensajeExito }}</div>
+
+                        <div class="button-group">
+                            <button type="button" class="btn btn-primary" (click)="guardar()" [disabled]="loading">
+                                {{ loading ? 'Guardando...' : (editando ? 'Actualizar' : 'Guardar') }}
+                            </button>
+                            <button type="button" class="btn btn-secondary" (click)="limpiar()"
+                                *ngIf="editando">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Lista de Hospitales</h3>
+                </div>
+                <div class="card-body">
+                    <div *ngIf="loading" class="text-center">
+                        <div class="spinner"></div>
+                    </div>
+                    <div *ngIf="!loading && hospitales.length === 0" class="alert alert-info">No hay hospitales
+                        registrados.</div>
+
+                    <div class="table-responsive" *ngIf="hospitales.length > 0">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Dirección</th>
+                                    <th>Teléfono</th>
+                                    <th>Email</th>
+                                    <th>Tipo</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let h of hospitales">
+                                    <td>{{ h.idHospital }}</td>
+                                    <td>{{ h.nombreHospital }}</td>
+                                    <td>{{ h.direccionHospital }}</td>
+                                    <td>{{ h.telefonoHospital }}</td>
+                                    <td>{{ h.emailHospital }}</td>
+                                    <td>{{ h.tipoHospital }}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning" (click)="editar(h)">Editar</button>
+                                        <button class="btn btn-sm btn-danger"
+                                            (click)="eliminar(h.idHospital)">Eliminar</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

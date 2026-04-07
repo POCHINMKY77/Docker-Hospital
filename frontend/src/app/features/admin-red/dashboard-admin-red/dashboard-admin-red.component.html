@@ -1,0 +1,44 @@
+<div class="dashboard">
+    <div class="page-header">
+        <h1>Dashboard - Administrador Red Médica</h1>
+        <p>Bienvenido al panel de control de la red médica</p>
+    </div>
+
+    <div *ngIf="loading" class="text-center">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="stats-grid" *ngIf="!loading">
+        <div class="stat-card">
+            <div class="stat-icon">🏥</div>
+            <div class="stat-info">
+                <h3>{{ totalHospitales }}</h3>
+                <p>Hospitales</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">👨‍⚕️</div>
+            <div class="stat-info">
+                <h3>{{ totalDoctores }}</h3>
+                <p>Doctores</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">👤</div>
+            <div class="stat-info">
+                <h3>{{ totalPacientes }}</h3>
+                <p>Pacientes</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-info">
+                <h3>{{ totalCitas }}</h3>
+                <p>Citas</p>
+            </div>
+        </div>
+    </div>
+</div>

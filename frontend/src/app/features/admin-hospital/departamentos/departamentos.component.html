@@ -1,0 +1,104 @@
+<div class="departamentos-container">
+    <div class="page-header">
+        <h1>Gestión de Departamentos</h1>
+        <p>Administrar departamentos del hospital</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h3>{{ editando ? 'Editar Departamento' : 'Nuevo Departamento' }}</h3>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="form-group">
+                            <label>Nombre *</label>
+                            <input type="text" class="form-control"
+                                [(ngModel)]="departamentoSeleccionado.nombreDepartamento" name="nombre">
+                        </div>
+                        <div class="form-group">
+                            <label>Ubicación</label>
+                            <input type="text" class="form-control"
+                                [(ngModel)]="departamentoSeleccionado.ubicacionDepartamento" name="ubicacion">
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="text" class="form-control"
+                                [(ngModel)]="departamentoSeleccionado.telefonoDepartamento" name="telefono">
+                        </div>
+                        <div class="form-group">
+                            <label>Especialidad</label>
+                            <input type="text" class="form-control" [(ngModel)]="departamentoSeleccionado.especialidad"
+                                name="especialidad">
+                        </div>
+                        <div class="form-group">
+                            <label>Hospital</label>
+                            <select class="form-control" [(ngModel)]="departamentoSeleccionado.hospital"
+                                name="hospitalId">
+                                <option *ngFor="let h of hospitales" [ngValue]="h">{{ h.nombreHospital }}</option>
+                            </select>
+                        </div>
+
+                        <div *ngIf="mensajeError" class="alert alert-danger">{{ mensajeError }}</div>
+                        <div *ngIf="mensajeExito" class="alert alert-success">{{ mensajeExito }}</div>
+
+                        <div class="button-group">
+                            <button type="button" class="btn btn-primary" (click)="guardar()" [disabled]="loading">
+                                {{ loading ? 'Guardando...' : (editando ? 'Actualizar' : 'Guardar') }}
+                            </button>
+                            <button type="button" class="btn btn-secondary" (click)="limpiar()"
+                                *ngIf="editando">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Lista de Departamentos</h3>
+                </div>
+                <div class="card-body">
+                    <div *ngIf="loading" class="text-center">
+                        <div class="spinner"></div>
+                    </div>
+                    <div *ngIf="!loading && departamentos.length === 0" class="alert alert-info">No hay departamentos
+                        registrados.</div>
+
+                    <div class="table-responsive" *ngIf="departamentos.length > 0">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Ubicación</th>
+                                    <th>Teléfono</th>
+                                    <th>Especialidad</th>
+                                    <th>Hospital</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let d of departamentos">
+                                    <td>{{ d.idDepartamento }}</td>
+                                    <td>{{ d.nombreDepartamento }}</td>
+                                    <td>{{ d.ubicacionDepartamento }}</td>
+                                    <td>{{ d.telefonoDepartamento }}</td>
+                                    <td>{{ d.especialidad }}</td>
+                                    <td>{{ d.hospital?.nombreHospital }}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning" (click)="editar(d)">Editar</button>
+                                        <button class="btn btn-sm btn-danger"
+                                            (click)="eliminar(d.idDepartamento)">Eliminar</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
